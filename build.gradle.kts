@@ -1,4 +1,3 @@
-
 import org.gradle.api.publish.maven.MavenPublication
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -7,9 +6,6 @@ plugins {
     `java-library`
     `maven-publish`
 }
-
-group = "io.github.facticee"
-version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -20,12 +16,11 @@ dependencies {
 }
 
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
-    }
+    withSourcesJar()
 }
 
 kotlin {
+    jvmToolchain(25)
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_25)
     }
@@ -35,10 +30,6 @@ publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
-
-            groupId = "com.github.Facticee"
-            artifactId = "paper-textlib"
-            version = "1.0.1"
         }
     }
 }
